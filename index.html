@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoolPaws — Polityka prywatności i regulamin</title>
+  <meta name="description" content="Polityka prywatności i regulamin aplikacji CoolPaws dla właścicieli psów na Androida.">
+  <link rel="canonical" href="https://mikolajelgert.github.io/coolpaws-legal/">
+  <style>
+    :root {
+      --bg: #121418;
+      --surface: #1E222A;
+      --surface-hover: #252A34;
+      --border: rgba(138, 148, 166, 0.18);
+      --text: #F4F6FA;
+      --muted: #8A94A6;
+      --safe: #2ECC71;
+      --safe-tint: rgba(46, 204, 113, 0.14);
+      --cold: #4DB6F5;
+      --cold-tint: rgba(77, 182, 245, 0.14);
+      --radius: 20px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #F8F9FA;
+        --surface: #FFFFFF;
+        --surface-hover: #F2F4F7;
+        --border: rgba(102, 112, 133, 0.20);
+        --text: #16191D;
+        --muted: #667085;
+        --safe: #1F9D55;
+        --safe-tint: rgba(46, 204, 113, 0.14);
+        --cold: #0E86D4;
+        --cold-tint: rgba(77, 182, 245, 0.14);
+        --shadow: 0 10px 28px rgba(16, 24, 40, 0.06);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--safe); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 84%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--safe), var(--cold));
+      display: grid;
+      place-items: center;
+      color: #0D1116;
+      flex-shrink: 0;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav a {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav a:hover, .nav a.active {
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+    }
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--safe), var(--cold));
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--safe);
+      background: var(--safe-tint);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.8rem, 4vw, 2.35rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+    .lead {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 1.03rem;
+      max-width: 62ch;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text);
+      background: color-mix(in srgb, var(--bg) 70%, var(--surface));
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--safe);
+    }
+    .pill.cold .dot { background: var(--cold); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      background: var(--safe);
+      color: #0D1116;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      letter-spacing: -0.015em;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .lang-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .lang-btn {
+      flex: 1 1 115px;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 60%, var(--surface));
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .lang-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--safe);
+      text-decoration: none;
+    }
+    .lang-btn.primary {
+      background: var(--safe-tint);
+      border-color: color-mix(in srgb, var(--safe) 40%, transparent);
+      color: var(--safe);
+    }
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .contact-card h2 {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+    }
+    .contact-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .mail-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--cold-tint);
+      color: var(--cold);
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid color-mix(in srgb, var(--cold) 35%, transparent);
+    }
+    footer {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 20px 40px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 26px 20px; }
+      main { padding: 24px 16px 48px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="7.5" cy="8.5" r="2.1"/>
+            <circle cx="12" cy="6.2" r="2.1"/>
+            <circle cx="16.5" cy="8.5" r="2.1"/>
+            <circle cx="19" cy="12.5" r="1.9"/>
+            <path d="M12 11c-3.1 0-5.8 2.6-5.8 5.4 0 1.8 1.3 3.1 3.1 3.1 1.1 0 1.9-.4 2.7-.4s1.6.4 2.7.4c1.8 0 3.1-1.3 3.1-3.1 0-2.8-2.7-5.4-5.8-5.4z"/>
+          </svg>
+        </span>
+        <span>CoolPaws</span>
+      </a>
+      <nav class="nav" aria-label="Nawigacja">
+        <a href="./" class="active">Start</a>
+        <a href="./privacy.html">Polityka prywatności</a>
+        <a href="./terms.html">Regulamin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">Dokumenty prawne · Legal</span>
+      <h1>Bezpieczne spacery z psem, pełna przejrzystość danych.</h1>
+      <p class="lead">
+        CoolPaws to aplikacja na Androida dla właścicieli psów. Szacuje temperaturę nawierzchni latem i odczuwalny chłód zimą na podstawie prognozy oraz modelu fizycznego, dopasowując progi do konkretnego psa.
+      </p>
+      <div class="pills">
+        <span class="pill"><span class="dot"></span>Dane psa tylko lokalnie</span>
+        <span class="pill"><span class="dot"></span>Zero reklam i analityki</span>
+        <span class="pill cold"><span class="dot"></span>Prognoza: MET Norway (CC BY 4.0)</span>
+      </div>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.coolpaws.app" target="_blank" rel="noopener">
+        CoolPaws w Google Play →
+      </a>
+    </section>
+
+    <section class="grid" aria-label="Dokumenty">
+      <article class="card">
+        <div>
+          <h2>Polityka prywatności</h2>
+          <p>Jak wykorzystujemy lokalizację GPS, co trafia do serwisu pogodowego MET Norway i jak działa weryfikacja subskrypcji CoolPaws Pro.</p>
+        </div>
+        <div class="lang-links">
+          <a class="lang-btn primary" href="./privacy.html">Polski</a>
+          <a class="lang-btn" href="./privacy.html#coolpaws-privacy-policy">English</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>Regulamin / Terms of Use</h2>
+          <p>Zasady korzystania z szacunków pogodowych, test 7 sekund, wyłączenie odpowiedzialności oraz warunki subskrypcji CoolPaws Pro.</p>
+        </div>
+        <div class="lang-links">
+          <a class="lang-btn primary" href="./terms.html">Polski</a>
+          <a class="lang-btn" href="./terms.html#coolpaws-terms-of-use">English</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="contact-card">
+      <div>
+        <h2>Kontakt / Contact</h2>
+        <p>Pytania dotyczące tych dokumentów, prywatności lub aplikacji CoolPaws.</p>
+      </div>
+      <a class="mail-link" href="mailto:pocketgridapps@gmail.com">pocketgridapps@gmail.com</a>
+    </section>
+  </main>
+
+  <footer>
+    <span>© CoolPaws · Mikołaj Elgert</span>
+    <span>Dane pogodowe: <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0)</span>
+  </footer>
+</body>
+</html>
